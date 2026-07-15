@@ -1,0 +1,13 @@
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.dll
+*.exe
+.vscode/
+.idea/
+*.swp
+*.swo
+
+CMakeLists.txt.user

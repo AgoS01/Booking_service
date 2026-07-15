@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS seats (
+    id SERIAL PRIMARY KEY,
+    seat_number INT NOT NULL,
+    row_number INT,
+    is_booked BOOLEAN DEFAULT FALSE NOT NULL,
+    price NUMERIC(10, 2) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS bookings (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id) ON DELETE CASCADE,
+    seat_id INT REFERENCES seats(id) ON DELETE CASCADE UNIQUE,
+    booked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (username, email) VALUES ('ivan_dev', 'ivan@work.ru') ON CONFLICT DO NOTHING;
+INSERT INTO seats (seat_number, row_number, price) VALUES 
+(1, 1, 350.00), (2, 1, 350.00), (3, 1, 400.00),
+(101, NULL, 150.00), (102, NULL, 150.00)
+ON CONFLICT DO NOTHING;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO db_user;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO db_user;
